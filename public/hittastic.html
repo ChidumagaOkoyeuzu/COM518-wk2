@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<script type='module' src='index.js'></script>
+<style type='text/css'>
+body {
+    font-family: 'Berlin Sans FB', Helvetica, Arial, sans-serif;
+    background-color: #c0c0ff;
+    color: black;
+}
+
+a {
+    text-decoration: none;
+}
+
+#logodiv {
+    text-align: center;
+}
+
+#main {
+    font-size: 120%;
+}
+
+#htresults {
+    border: 1px solid black;
+    background-color: #e0e0ff;
+    width: 50%;
+    height: 200px;
+    overflow: auto;
+}
+</style>
+</head>
+<body>
+<p><img src='images/hittastic.png' alt='hittastic logo' /></p>
+<h1>Welcome to HitTastic!</h1>
+<p>Search and shop for your favourite top 40 hits on HitTastic! Whether it's pop, rock, rap or pure liquid cheese you're into, you can be sure to find it
+on HitTastic! With the full range of top 40 hits since 1952 on our database, 
+you can guarantee you'll find what you're looking for in stock. Plus, with our 
+Year Search find out exactly what was in the chart in any year. </p>
+<div>
+Artist:<input id="theArtist">
+<button id="search">Search!</button>
+</div>
+<div id='htresults'></div>
+
+<h1>Add Song</h1>
+<p>Because we understand that we might not have a full lists of
+ all your all time faves you can now click the button and add the details 
+ of your own favourite songs to the list so others can see and share!!! </p>
+ <div>
+Add a song title:<input id="addsong"><br>
+Please enter the name of the artist/artists:<input id="adsa"><br>Enter the year released :<input id="yearads"><br>
+Please enter the number of downloads:<input id="downadds"><br>Please enter the price:<input id="paddsong"><br>
+Please enter the quantity:<input id="qaddsong"><br>
+<button id="addasong">Add a song</button>
+</div>
+</body>
+</html>
