@@ -4,11 +4,26 @@ document.getElementById('search').addEventListener('click', async () => {
     try {
         const response = await fetch(`/artists/${artist}`);
         const songs = await response.json();
-        let html = "";
+        const result = document.getElementById('htresults');
         songs.forEach((song) => {
-            html += `Artist: ${song.artist} Song: ${song.title} Price: ${song.price}<br />`;
+            const p = document.createElement("p");
+            p.innerHTML = `Artist: ${song.artist} Song: ${song.title} Price: ${song.price}<br />`;
+            const button = document.createElement("button");
+            const textNode = document.createTextNode("Buy!");
+            button.addEventListener("click", async (e) => {
+                const response = await fetch(`/song/buy/${song.id}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(song)
+                });
+                alert(`You bought ${song.title}`);
+            });
+            button.appendChild(textNode);
+            result.appendChild(p);
+            p.appendChild(button);
         });
-        document.getElementById('htresults').innerHTML = html;
     }
     catch (e) {
         alert(e);
