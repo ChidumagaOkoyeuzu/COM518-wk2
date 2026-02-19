@@ -5,6 +5,7 @@ document.getElementById('search').addEventListener('click', async () => {
         const response = await fetch(`/artists/${artist}`);
         const songs = await response.json();
         const result = document.getElementById('htresults');
+		result.innerHTML = "";
         songs.forEach((song) => {
             const p = document.createElement("p");
             p.innerHTML = `Artist: ${song.artist} Song: ${song.title} Price: ${song.price}<br />`;
@@ -23,6 +24,7 @@ document.getElementById('search').addEventListener('click', async () => {
             button.appendChild(textNode);
             result.appendChild(p);
             p.appendChild(button);
+			result.appendChild(button);
         });
     }
     catch (e) {
